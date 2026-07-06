@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Weather - Modern Weather Forecast System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements for Premium Look -->
+    <div class="glass-bg-blur">
+        <div class="color-blob blob-1"></div>
+        <div class="color-blob blob-2"></div>
+        <div class="color-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand" id="nav-brand">
+                <i class="fa-solid fa-cloud-sun-rain nav-logo-icon"></i>
+                <span>Skyline Weather</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="active" id="nav-home-link"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#forecast-section" id="nav-forecast-link"><i class="fa-solid fa-calendar-days"></i> Forecast</a>
+                <button class="settings-btn" id="open-settings-btn" title="API Settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Notification Banner for Offline/Mock Mode -->
+        <div class="api-status-banner" id="status-banner">
+            <div class="banner-content">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="status-banner-text">Viewing simulated weather data. Click "Settings" to enter an OpenWeather API Key for live weather!</span>
+            </div>
+            <button class="banner-close" id="close-banner-btn">&times;</button>
+        </div>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city (e.g. New York, London, Tokyo...)" autocomplete="off">
+                    <button id="clear-search-btn" class="clear-btn" title="Clear search">&times;</button>
+                </div>
+                <button class="btn btn-primary" id="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+                <button class="btn btn-secondary" id="location-btn" title="Use current location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+            </div>
+            <!-- Quick Link Cities -->
+            <div class="quick-cities">
+                <span class="quick-title">Popular:</span>
+                <button class="quick-city-btn" data-city="London">London</button>
+                <button class="quick-city-btn" data-city="New York">New York</button>
+                <button class="quick-city-btn" data-city="Tokyo">Tokyo</button>
+                <button class="quick-city-btn" data-city="Sydney">Sydney</button>
+                <button class="quick-city-btn" data-city="Mumbai">Mumbai</button>
+                <button class="quick-city-btn" data-city="Paris">Paris</button>
+            </div>
+        </section>
+
+        <!-- Weather Display Dashboard -->
+        <section class="weather-dashboard" id="weather-dashboard">
+            <!-- Left Side: Main Weather Info -->
+            <div class="weather-main-panel glass-card">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 class="city-name" id="display-city">London</h2>
+                        <p class="current-date" id="display-date">Sunday, 5 July 2026</p>
+                    </div>
+                    <div class="unit-toggle-wrapper">
+                        <span class="unit-toggle-label">Unit:</span>
+                        <button class="unit-btn active" id="unit-c">°C</button>
+                        <button class="unit-btn" id="unit-f">°F</button>
+                    </div>
+                </div>
+
+                <div class="weather-body">
+                    <div class="temp-condition">
+                        <span class="main-temp" id="display-temp">22°</span>
+                        <span class="weather-description" id="display-desc">Scattered Clouds</span>
+                    </div>
+                    <div class="weather-main-icon" id="display-icon-container">
+                        <!-- Modern Icon will be injected here -->
+                        <i class="fa-solid fa-cloud-sun animated-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Weather Parameters Details -->
+            <div class="weather-details-panel">
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-temperature-half feels-like-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value" id="val-feels-like">24°C</span>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-droplet humidity-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="val-humidity">64%</span>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-wind wind-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value" id="val-wind">12 km/h</span>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-gauge-high pressure-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Pressure</span>
+                        <span class="detail-value" id="val-pressure">1013 hPa</span>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-eye visibility-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="val-visibility">10 km</span>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <div class="detail-icon"><i class="fa-solid fa-sun uv-icon"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">UV Index</span>
+                        <span class="detail-value" id="val-uv">Moderate (5)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast Section -->
+        <section class="forecast-section" id="forecast-section">
+            <h3 class="section-title">5-Day Weather Forecast</h3>
+            <div class="forecast-grid" id="forecast-grid-container">
+                <!-- Forecast cards will be dynamically injected here -->
+                <div class="forecast-card glass-card skeleton"></div>
+                <div class="forecast-card glass-card skeleton"></div>
+                <div class="forecast-card glass-card skeleton"></div>
+                <div class="forecast-card glass-card skeleton"></div>
+                <div class="forecast-card glass-card skeleton"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gear"></i> Weather Settings</h3>
+                <button class="modal-close" id="close-settings-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key-input">OpenWeather API Key:</label>
+                    <input type="password" id="api-key-input" placeholder="Paste your API key here">
+                    <p class="form-help">Enter a valid OpenWeather API key to fetch real-time weather details. You can get one for free at <a href="https://openweathermap.org/" target="_blank" rel="noopener">openweathermap.org</a>.</p>
+                </div>
+                <div class="form-group">
+                    <label>Temperature Units:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="temp-unit-select" value="metric" checked> Metric (°C, m/s)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="temp-unit-select" value="imperial"> Imperial (°F, mph)
+                        </label>
+                    </div>
+                </div>
+                <div class="api-badge success" id="modal-api-status-badge">
+                    <i class="fa-solid fa-circle-nodes"></i> Currently Using: <strong id="current-mode-label">Simulated Data</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clear-api-key-btn">Reset Defaults</button>
+                <button class="btn btn-primary" id="save-settings-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>Skyline Weather</h4>
+                <p>A responsive, modern weather dashboard designed to provide current conditions and extended 5-day forecasts. Built with semantic HTML, modern styling, and optimized JavaScript API calls.</p>
+            </div>
+            <div class="footer-meta">
+                <div class="social-links">
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+                <p class="copyright">&copy; 2026 Skyline Weather. Built for reliability and sleek styling.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
